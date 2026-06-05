@@ -355,6 +355,10 @@
             box-shadow: var(--shadow);
             transition: var(--transition);
             border-bottom: 4px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .service-card:hover {
@@ -384,10 +388,96 @@
         .service-card h3 {
             font-size: 1.2rem;
             color: var(--deep-blue);
-            margin-bottom: 15px;
+            margin-bottom: 10px;
+        }
+
+        .service-tag {
+            font-size: 0.85rem;
+            color: var(--leaf-green);
+            font-weight: 600;
+            background: rgba(140, 198, 63, 0.1);
+            padding: 4px 12px;
+            border-radius: 15px;
+            margin-top: auto;
+        }
+
+        /* --- PRICING SECTION --- */
+        .pricing {
+            background-color: var(--white);
+        }
+
+        .pricing-table-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+            border: 1px solid rgba(11, 78, 162, 0.08);
+        }
+
+        .pricing-header-row {
+            background-color: var(--deep-blue);
+            color: var(--white);
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            padding: 22px 30px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            font-size: 1.1rem;
+        }
+
+        .pricing-header-row .rate-title {
+            text-align: right;
+        }
+
+        .pricing-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            padding: 22px 30px;
+            border-bottom: 1px solid #EEF2F6;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .pricing-row:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-row:nth-child(even) {
+            background-color: #FAFCFF;
+        }
+
+        .pricing-row:hover {
+            background-color: rgba(140, 198, 63, 0.05);
+        }
+
+        .service-name {
+            font-weight: 600;
+            color: var(--dark-gray);
+            font-size: 1.05rem;
+        }
+
+        .service-rate {
+            text-align: right;
+            font-weight: 700;
+            color: var(--deep-blue);
+            font-size: 1.1rem;
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
         }
 
         /* --- WHY CHOOSE US SECTION --- */
+        .why-choose {
+            background-color: var(--light-bg);
+        }
+
         .why-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -398,9 +488,10 @@
             display: flex;
             gap: 20px;
             padding: 25px;
-            background-color: var(--light-bg);
+            background-color: var(--white);
             border-radius: var(--radius);
             transition: var(--transition);
+            box-shadow: var(--shadow);
         }
 
         .why-card:hover {
@@ -837,6 +928,15 @@
             .form-group-full {
                 grid-column: span 1;
             }
+            .pricing-header-row, .pricing-row {
+                padding: 15px 20px;
+            }
+            .service-name {
+                font-size: 0.95rem;
+            }
+            .service-rate {
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
@@ -854,6 +954,7 @@
                     <li><a href="#home" class="nav-link active">Home</a></li>
                     <li><a href="#about" class="nav-link">About Us</a></li>
                     <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#pricing" class="nav-link">Pricing</a></li>
                     <li><a href="#why-choose" class="nav-link">Why Choose Us</a></li>
                     <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
                     <li><a href="#gallery" class="nav-link">Gallery</a></li>
@@ -924,46 +1025,57 @@
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-house"></i></div>
                     <h3>Home Cleaning</h3>
+                    <span class="service-tag">From R85/hr</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-building"></i></div>
                     <h3>Office & Commercial Cleaning</h3>
+                    <span class="service-tag">From R95/hr</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-shirt"></i></div>
                     <h3>Laundry & Ironing</h3>
+                    <span class="service-tag">Custom Quote</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-trowel-bricks"></i></div>
                     <h3>Renovation & Construction Cleaning</h3>
+                    <span class="service-tag">Premium Rate</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
                     <h3>Move In / Move Out Cleaning & Post Relocation Services</h3>
+                    <span class="service-tag">From R2,300</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-calendar-days"></i></div>
                     <h3>Weekend & Part-Time Maids</h3>
+                    <span class="service-tag">From R550/day</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-utensils"></i></div>
                     <h3>Cooking & Meal Preparation</h3>
+                    <span class="service-tag">Custom Quote</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-baby"></i></div>
                     <h3>Aupairs & Childminding</h3>
+                    <span class="service-tag">Vetted Staff</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-bell-concierge"></i></div>
                     <h3>Funeral Catering Services</h3>
+                    <span class="service-tag">Event Tier</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
                     <h3>Fumigation & Pest Control</h3>
+                    <span class="service-tag">Targeted Matrix</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-hotel"></i></div>
                     <h3>Hotel, Church & School Cleaning</h3>
+                    <span class="service-tag">Contract Basis</span>
                 </div>
             </div>
 
@@ -972,53 +1084,103 @@
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-scissors"></i></div>
                     <h3>Brush Cutter Trimming & Clearing</h3>
+                    <span class="service-tag">Pro Crew</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-cloud-sun"></i></div>
                     <h3>Lawn Mowing & Edging</h3>
+                    <span class="service-tag">Precision Cuts</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-leaf"></i></div>
                     <h3>Hedge Trimming & Pruning</h3>
+                    <span class="service-tag">Sculpting</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-seedling"></i></div>
                     <h3>Garden Bed Weeding & Mulching</h3>
+                    <span class="service-tag">Enrichment</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-tree"></i></div>
                     <h3>Tree Care & Removal (Minor)</h3>
+                    <span class="service-tag">Safe Execution</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-faucet-drip"></i></div>
                     <h3>Irrigation System Maintenance</h3>
+                    <span class="service-tag">Hydration Tech</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-mountain-sun"></i></div>
                     <h3>Landscaping (Basic Design & Build)</h3>
+                    <span class="service-tag">Premium layouts</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-shuttle-space"></i></div>
                     <h3>Garden Clean-ups & Renovation</h3>
+                    <span class="service-tag">Complete Overhaul</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-wheat-awn"></i></div>
                     <h3>Planting & Soil Preparation</h3>
+                    <span class="service-tag">Organic Mix</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-trash-can"></i></div>
                     <h3>Waste Removal & Compost Management</h3>
+                    <span class="service-tag">Eco-Disposal</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-file-contract"></i></div>
                     <h3>Garden Maintenance Contracts</h3>
+                    <span class="service-tag">Retainer Options</span>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
                     <h3>Tool Sharpening & Service</h3>
+                    <span class="service-tag">Hardware Care</span>
                 </div>
             </div>
 
+        </div>
+    </section>
+
+    <!-- NEW PRICING TABLE SECTION -->
+    <section id="pricing" class="pricing section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Estimated Rates</h2>
+                <p>Transparent baseline pricing models formulated for residential and corporate clarity across Pietermaritzburg.</p>
+            </div>
+
+            <div class="pricing-table-container">
+                <div class="pricing-header-row">
+                    <div class="service-title">SERVICE</div>
+                    <div class="rate-title">ESTIMATED RATE (2026)</div>
+                </div>
+                <div class="pricing-row">
+                    <div class="service-name">Regular Domestic / Office Cleaning</div>
+                    <div class="service-rate">R85 – R140 <span style="font-size:0.85rem; font-weight:400; color:var(--text-muted);">per hour</span></div>
+                </div>
+                <div class="pricing-row">
+                    <div class="service-name">Daily Char Service</div>
+                    <div class="service-rate">R550 – R950 <span style="font-size:0.85rem; font-weight:400; color:var(--text-muted);">per day</span></div>
+                </div>
+                <div class="pricing-row">
+                    <div class="service-name">Once-Off Deep Clean</div>
+                    <div class="service-rate">R2,300 – R2,800</div>
+                </div>
+                <div class="pricing-row">
+                    <div class="service-name">Move-Out Clean</div>
+                    <div class="service-rate">R2,500 – R3,900</div>
+                </div>
+                <div class="pricing-row">
+                    <div class="service-name">Carpet Cleaning</div>
+                    <div class="service-rate">R12.50 – R25 <span style="font-size:0.85rem; font-weight:400; color:var(--text-muted);">per sqm</span></div>
+                </div>
+            </div>
+            <p class="pricing-note">*Rates vary depending on specific layout variants, properties size, operational frequencies, and equipment requisites.</p>
         </div>
     </section>
 
@@ -1047,8 +1209,8 @@
                 <div class="why-card">
                     <div class="why-check"><i class="fa-solid fa-check"></i></div>
                     <div class="why-info">
-                        <h3>Affordable Rates</h3>
-                        <p>Premium maintenance options priced accurately to remain completely manageable for local properties.</p>
+                        <h3>Premium Value</h3>
+                        <p>High-end property and facility maintenance priced carefully to remain completely viable for long-term luxury standards.</p>
                     </div>
                 </div>
             </div>
@@ -1214,6 +1376,7 @@
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
                     <li><a href="#contact">Contact Us</a></li>
                 </ul>
             </div>
